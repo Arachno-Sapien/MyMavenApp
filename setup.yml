@@ -1,0 +1,15 @@
+---
+- name: Deploy Maven Artifact
+  hosts: local
+  become: false
+
+  tasks:
+    - name: Create deployment directory
+      file:
+        path: /var/lib/jenkins/deployments
+        state: directory
+
+    - name: Copy artifact to deployment directory
+      copy:
+        src: "/var/lib/jenkins/workspace/MyMaven-CI/target/MyMavenApp-1.0-SNAPSHOT.jar"
+        dest: "/var/lib/jenkins/deployments/MyMavenApp.jar"
